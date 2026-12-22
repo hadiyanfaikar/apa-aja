@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-ivory: #fff8f6;
+  --color-paper: #fffdfc;
+  --color-beige: #fdecef;
+  --color-beige-deep: #f4d3db;
+  --color-charcoal: #3a2b2e;
+  --color-muted-brown: #c99aa6;
+  --color-ink-muted: #6e4f55;
+  --color-dusty-rose: #e38fa3;
+  --color-dusty-rose-dark: #99465a;
+  --color-blush: #f9d4dc;
+  --color-peach: #fce7da;
+  --color-lilac: #efe4f7;
+
+  --font-display: var(--font-playfair), Georgia, "Times New Roman", serif;
+  --font-letter: var(--font-cormorant), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-dm-sans), system-ui, -apple-system, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--color-ivory);
+  color: var(--color-charcoal);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: var(--color-ivory);
+  color: var(--color-charcoal);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* Soft dreamy pastel blush, peach, and lilac watercolor background */
+  background-image:
+    radial-gradient(circle at 12% 14%, rgba(249, 200, 212, 0.55) 0%, transparent 42%),
+    radial-gradient(circle at 88% 18%, rgba(252, 218, 198, 0.55) 0%, transparent 40%),
+    radial-gradient(circle at 78% 72%, rgba(235, 216, 248, 0.45) 0%, transparent 42%),
+    radial-gradient(circle at 18% 82%, rgba(250, 210, 222, 0.48) 0%, transparent 40%),
+    radial-gradient(rgba(227, 143, 163, 0.16) 1.25px, transparent 1.25px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 26px 26px;
+  background-attachment: fixed;
+}
+
+::selection {
+  background-color: rgba(227, 143, 163, 0.3);
+  color: var(--color-charcoal);
+}
+
+/* Cute soft drop cap for the opening paragraph */
+.letter-drop-cap::first-letter {
+  font-family: var(--font-display);
+  font-size: 3.35rem;
+  line-height: 0.84;
+  float: left;
+  padding-right: 0.55rem;
+  padding-top: 0.12rem;
+  color: var(--color-dusty-rose-dark);
+  font-weight: 400;
+}
+
+@keyframes floatGentle {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-9px) rotate(6deg);
+  }
+}
+
+.animate-float-gentle {
+  animation: floatGentle 6.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-gentle {
+    animation: none;
+  }
+}
